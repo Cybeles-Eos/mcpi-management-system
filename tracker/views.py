@@ -7,7 +7,7 @@ from .forms import CommentForm, TaskForm
 from .models import Project, Task, TaskHistory
 
 
-@login_required(login_url="/admin/login/")
+@login_required
 def board(request):
     tasks = Task.objects.select_related("project", "assigned_to")
 
@@ -30,7 +30,7 @@ def board(request):
     })
 
 @require_POST
-@login_required(login_url="/admin/login/")
+@login_required
 def move_task(request, task_id):
     task = get_object_or_404(Task, pk=task_id)
     status = request.POST.get("status")
@@ -44,7 +44,7 @@ def move_task(request, task_id):
     return HttpResponse(status=204)
 
 
-@login_required(login_url="/admin/login/")
+@login_required
 def new_task(request):
     form = TaskForm(request.POST or None)
     if form.is_valid():
@@ -55,7 +55,7 @@ def new_task(request):
     return render(request, "tracker/new_task.html", {"form": form})
 
 
-@login_required(login_url="/admin/login/")
+@login_required
 def task_detail(request, task_id):
     task = get_object_or_404(Task, pk=task_id)
     form = CommentForm(request.POST or None)

@@ -29,4 +29,5 @@ urlpatterns = [
     path("tasks/<int:task_id>/", task_detail, name="task_detail"),
     path("tasks/<int:task_id>/move/", move_task, name="move_task"),
     path("tasks/new/", new_task, name="new_task"),
+    path("accounts/", include("django.contrib.auth.urls")),
 ]
