@@ -4,12 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Poll Home Page</title>
+    <link rel="stylesheet" type="text/css" href="./static/polls/style.css">
+
+
+    </style>
 </head>
 <body>
     <h2>Poll List</h2>
     
     {% for student in students %}
-        <div>
+        <div class="card">
             <h3>{{ student.name }}</h3>
             <p>ID: {{ student.id }}</p>
             <p>Age: {{ student.age }}</p>
