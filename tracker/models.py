@@ -12,6 +12,9 @@ class Project(models.Model):
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return self.project_name
+
 class Task(models.Model):
     STATUSES = [(s, s) for s in ["TODO", "IN PROGRESS", "FOR REVISION", "FOR REVIEW",
                                  "READY FOR RELEASE", "RELEASED", "ON HOLD"]]
@@ -29,6 +32,9 @@ class Task(models.Model):
     due_date = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title
 
 class Comment(models.Model):
     task = models.ForeignKey(Task, on_delete=models.CASCADE)

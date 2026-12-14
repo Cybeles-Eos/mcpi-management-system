@@ -4,18 +4,30 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .forms import CommentForm, TaskForm
-from .models import Task, TaskHistory
+from .models import Project, Task, TaskHistory
 
 
 @login_required(login_url="/admin/login/")
 def board(request):
     tasks = Task.objects.select_related("project", "assigned_to")
+
+    project_id = request.GET.get("project", "")
+    mine = request.GET.get("mine")
+    if project_id.isdecimal():
+        tasks = tasks.filter(project_id=project_id)
+    if mine:
+        tasks = tasks.filter(assigned_to=request.user)
+
     columns = [
         (label, [t for t in tasks if t.status == value])
         for value, label in Task.STATUSES
     ]
-    return render(request, "tracker/board.html", {"columns": columns})
-
+    return render(request, "tracker/board.html", {
+        "columns": columns,
+        "projects": Project.objects.all(),
+        "project_id": project_id,
+        "mine": mine,
+    })
 
 @require_POST
 @login_required(login_url="/admin/login/")

@@ -15,6 +15,17 @@
 <body>
   <h1>Task Board</h1>
   <p><a href="{% url 'new_task' %}">+ New task</a></p>
+  <form method="get">
+    <select name="project">
+        <option value="">All projects</option>
+        {% for p in projects %}
+        <option value="{{ p.id }}" {% if p.id|stringformat:"s" == project_id %}selected{% endif %}>{{ p.project_name }}</option>
+        {% endfor %}
+    </select>
+    <label><input type="checkbox" name="mine" value="1" {% if mine %}checked{% endif %}> Only my tasks</label>
+    <button type="submit">Filter</button>
+  </form>
+
   <div class="board">
     {% for name, tasks in columns %}
       <div class="column" data-status="{{ name }}">
