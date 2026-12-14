@@ -1,10 +1,9 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseBadRequest
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-from django.shortcuts import redirect
 
-from .forms import TaskForm, CommentForm
+from .forms import CommentForm, TaskForm
 from .models import Task, TaskHistory
 
 
@@ -31,6 +30,18 @@ def move_task(request, task_id):
         task.status = status
         task.save()
     return HttpResponse(status=204)
+
+
+@login_required(login_url="/admin/login/")
+def new_task(request):
+    form = TaskForm(request.POST or None)
+    if form.is_valid():
+        task = form.save(commit=False)
+        task.created_by = request.user
+        task.save()
+        return redirect("board")
+    return render(request, "tracker/new_task.html", {"form": form})
+
 
 @login_required(login_url="/admin/login/")
 def task_detail(request, task_id):

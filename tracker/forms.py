@@ -1,5 +1,7 @@
 from django import forms
-from .models import Task, Comment
+
+from .models import Comment, Task
+
 
 class TaskForm(forms.ModelForm):
     class Meta:
