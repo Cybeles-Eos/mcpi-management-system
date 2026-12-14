@@ -1,3 +1,6 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+
 <h1>New Task</h1>
 <form method="post">
   {% csrf_token %}

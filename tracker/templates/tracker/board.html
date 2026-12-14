@@ -3,14 +3,7 @@
 <html>
 <head>
   <title>Task Board</title>
-  <style>
-    body { font-family: sans-serif; }
-    .board { display: flex; gap: 12px; overflow-x: auto; }
-    .column { background: #f1f2f4; padding: 10px; border-radius: 8px;
-        min-width: 220px; }
-    .card { background: white; padding: 10px; margin-top: 8px;
-        border-radius: 6px; cursor: grab; }
-  </style>
+  <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
 </head>
 <body>
   <h1>Task Board</h1>
@@ -38,7 +31,8 @@
           <div class="card" data-id="{{ task.id }}">
             <a href="{% url 'task_detail' task.id %}">{{ task.title }}</a><br>
             <small>{{ task.project.project_name }} ·
-                 {{ task.priority }}</small><br>
+                <span class="priority {{ task.priority }}">
+                    {{ task.priority }}</span></small><br>
             <small>{{ task.assigned_to.username|
                 default:"Unassigned" }}</small>
           </div>
