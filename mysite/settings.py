@@ -75,7 +75,7 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-#COMMENTED OUT FOR POSTGRESQL
+#COMMENTED OUT FOR TEMPORARY DB
 """ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',

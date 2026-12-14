@@ -1,0 +1,26 @@
+<p><a href="{% url 'board' %}">← Back to board</a></p>
+<h1>{{ task.title }}</h1>
+<p>{{ task.status }} · {{ task.priority }} ·
+     {{ task.assigned_to.username|default:"Unassigned" }}</p>
+<p>Due: {{ task.due_date|default:"No due date" }}</p>
+<p>{{ task.description|linebreaksbr }}</p>
+
+<h2>Comments</h2>
+{% for c in comments %}
+  <p><strong>{{ c.user.username }}</strong>: {{ c.comment }}</p>
+{% empty %}
+  <p>No comments yet.</p>
+{% endfor %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Add comment</button>
+</form>
+
+<h2>History</h2>
+{% for h in history %}
+  <p>{{ h.changed_by.username }} moved it from 
+    {{ h.old_status }} to {{ h.new_status }}</p>
+{% empty %}
+  <p>No changes yet.</p>
+{% endfor %}

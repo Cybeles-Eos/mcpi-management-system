@@ -2,7 +2,9 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_POST
+from django.shortcuts import redirect
 
+from .forms import TaskForm, CommentForm
 from .models import Task, TaskHistory
 
 
@@ -29,3 +31,20 @@ def move_task(request, task_id):
         task.status = status
         task.save()
     return HttpResponse(status=204)
+
+@login_required(login_url="/admin/login/")
+def task_detail(request, task_id):
+    task = get_object_or_404(Task, pk=task_id)
+    form = CommentForm(request.POST or None)
+    if form.is_valid():
+        comment = form.save(commit=False)
+        comment.task = task
+        comment.user = request.user
+        comment.save()
+        return redirect("task_detail", task_id=task.id)
+    return render(request, "tracker/task_detail.html", {
+        "task": task,
+        "form": form,
+        "comments": task.comment_set.select_related("user").order_by("created_at"),
+        "history": task.taskhistory_set.select_related("changed_by").order_by("-changed_at"),
+    })
