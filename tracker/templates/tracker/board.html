@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Board</title>
+  <style>
+    body { font-family: sans-serif; }
+    .board { display: flex; gap: 12px; overflow-x: auto; }
+    .column { background: #f1f2f4; padding: 10px; border-radius: 8px; min-width: 220px; }
+    .card { background: white; padding: 10px; margin-top: 8px; border-radius: 6px; cursor: grab; }
+  </style>
+</head>
+<body>
+  <h1>Task Board</h1>
+  <div class="board">
+    {% for name, tasks in columns %}
+      <div class="column" data-status="{{ name }}">
+        <strong>{{ name }}</strong>
+        {% for task in tasks %}
+          <div class="card" data-id="{{ task.id }}">
+            {{ task.title }}<br>
+            <small>{{ task.project.project_name }} · {{ task.priority }}</small><br>
+            <small>{{ task.assigned_to.username|default:"Unassigned" }}</small>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% csrf_token %}
+  <script src="{% static 'tracker/board.js' %}"></script>
+</body>
+</html>

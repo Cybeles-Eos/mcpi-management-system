@@ -23,9 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-qwpw031y8(4u%cso_ny%x4@qyzxb3$1enmz9)la@s$+$9p%_4='
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['admin']
+#ALLOWED_HOSTS = ['admin']
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+
 
 
 # Application definition
@@ -73,7 +75,8 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
+#COMMENTED OUT FOR POSTGRESQL
+""" DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
@@ -89,7 +92,18 @@ DATABASES = {
         'HOST': '192.168.100.79',
         'PORT': '5432',
     }
+} """
+
+#TEMPORARY DATABASE CONFIGURATION FOR SQLITE3
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
 }
+
+INSTALLED_APPS += ["tracker"]
+AUTH_USER_MODEL = "tracker.User"
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

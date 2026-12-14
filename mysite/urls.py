@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from tracker.views import board, move_task
 
 # urlpatterns = [
 #     path('admin/', admin.site.urls),
@@ -24,4 +25,6 @@ from django.urls import include, path
 urlpatterns = [
     path("polls/", include("polls.urls")),
     path("admin/", admin.site.urls),
+    path("board/", board, name="board"),
+    path("tasks/<int:task_id>/move/", move_task, name="move_task"),
 ]
