@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-qwpw031y8(4u%cso_ny%x4@qyzxb3$1enmz9)la@s$+$9p%_4='
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['admin', '127.0.0.1', 'localhost']
 
@@ -83,11 +83,11 @@ DATABASES = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'django_db',
-        'USER': 'django_user',
+        'NAME': 'db_management',
+        'USER': 'p_one_user',
         'PASSWORD': 'Password@01',
-        'HOST': '192.168.100.79',
-        'PORT': '5432',
+        'HOST': '192.168.100.16',
+        'PORT': '5432', 
     }
 }
 
@@ -125,7 +125,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 
 # Email
