@@ -33,8 +33,7 @@
             <small>{{ task.project.project_name }} ·
                 <span class="priority {{ task.priority }}">
                     {{ task.priority }}</span></small><br>
-            <small>{{ task.assigned_to.username|
-                default:"Unassigned" }}</small>
+            <small>{{ task.assigned_to.username|default:"Unassigned" }}</small>
           </div>
         {% endfor %}
       </div>
