@@ -71,3 +71,12 @@ def task_detail(request, task_id):
         "comments": task.comment_set.select_related("user").order_by("created_at"),
         "history": task.taskhistory_set.select_related("changed_by").order_by("-changed_at"),
     })
+
+@login_required
+def edit_task(request, task_id):
+    task = get_object_or_404(Task, pk=task_id)
+    form = TaskForm(request.POST or None, instance=task)
+    if form.is_valid():
+        form.save()
+        return redirect("task_detail", task_id=task.id)
+    return render(request, "tracker/new_task.html", {"form": form, "task": task})

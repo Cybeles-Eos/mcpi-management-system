@@ -1,8 +1,6 @@
-{% load static %}
-<link rel="stylesheet" href="{% static 'tracker/style.css' %}">
-
 <p><a href="{% url 'board' %}">← Back to board</a></p>
 <h1>{{ task.title }}</h1>
+<p><a href="{% url 'edit_task' task.id %}">Edit task</a></p>
 <p>{{ task.status }} · {{ task.priority }} ·
      {{ task.assigned_to.username|default:"Unassigned" }}</p>
 <p>Due: {{ task.due_date|default:"No due date" }}</p>
