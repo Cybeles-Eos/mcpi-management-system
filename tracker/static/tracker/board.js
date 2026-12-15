@@ -34,3 +34,10 @@ document.querySelectorAll(".column").forEach((column) => {
     });
     column.addEventListener("drop", () => column.classList.remove("drag-over"));
 });
+const taskModal = document.querySelector("#task-modal");
+document.querySelector("#new-task-btn")?.addEventListener("click", () => taskModal?.showModal());
+taskModal?.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => taskModal.close()));
+taskModal?.addEventListener("click", (e) => {
+    if (e.target === taskModal)
+        taskModal.close();
+});

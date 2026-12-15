@@ -36,6 +36,21 @@
     </div>
   {% endfor %}
 </div>
+
+<dialog id="task-modal">
+  <form method="post" action="{% url 'new_task' %}">
+    {% csrf_token %}
+    <div class="modal-head">
+      <h2>Create task</h2>
+      <button type="button" class="icon-btn" data-close>&times;</button>
+    </div>
+    {{ task_form.as_p }}
+    <div class="modal-actions">
+      <button type="button" class="secondary" data-close>Cancel</button>
+      <button type="submit">Create</button>
+    </div>
+  </form>
+</dialog>
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'tracker/board.js' %}"></script>

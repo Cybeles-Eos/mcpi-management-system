@@ -29,6 +29,7 @@ def board(request):
         "project_id": project_id,
         "mine": mine,
         "today": timezone.localdate(),
+        "task_form": TaskForm(),
     })
 
 @require_POST

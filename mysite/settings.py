@@ -32,6 +32,7 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 # Application definition
 
+
 INSTALLED_APPS = [
     "polls.apps.PollsConfig",
     "django.contrib.admin",
@@ -89,6 +90,13 @@ DATABASES = {
 } 
 
 INSTALLED_APPS += ["tracker"]
+INSTALLED_APPS.insert(0, "unfold")
+
+UNFOLD = {
+    "SITE_TITLE": "TaskFlow Admin",
+    "SITE_HEADER": "TaskFlow",
+}
+
 AUTH_USER_MODEL = "tracker.User"
 
 # Password validation
@@ -115,7 +123,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Manila'
 
 USE_I18N = True
 
