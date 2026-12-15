@@ -1,14 +1,20 @@
+{% extends "tracker/base.html" %}
+{% block title %}{{ task.title }} · TaskFlow{% endblock %}
+{% block content %}
 <p><a href="{% url 'board' %}">← Back to board</a></p>
 <h1>{{ task.title }}</h1>
-<p><a href="{% url 'edit_task' task.id %}">Edit task</a></p>
-<p>{{ task.status }} · {{ task.priority }} ·
-     {{ task.assigned_to.username|default:"Unassigned" }}</p>
-<p>Due: {{ task.due_date|default:"No due date" }}</p>
+<p>
+  <span class="badge">{{ task.status }}</span>
+  <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+  · {{ task.assigned_to.username|default:"Unassigned" }}
+  · Due: {{ task.due_date|default:"No due date" }}
+  · <a href="{% url 'edit_task' task.id %}">Edit task</a>
+</p>
 <p>{{ task.description|linebreaksbr }}</p>
 
 <h2>Comments</h2>
 {% for c in comments %}
-  <p><strong>{{ c.user.username }}</strong>: {{ c.comment }}</p>
+  <div class="comment"><strong>{{ c.user.username }}</strong> <small>{{ c.created_at|date:"M j, H:i" }}</small><br>{{ c.comment }}</div>
 {% empty %}
   <p>No comments yet.</p>
 {% endfor %}
@@ -20,8 +26,8 @@
 
 <h2>History</h2>
 {% for h in history %}
-  <p>{{ h.changed_by.username }} moved it from 
-    {{ h.old_status }} to {{ h.new_status }}</p>
+  <p>{{ h.changed_by.username }} moved it from {{ h.old_status }} to {{ h.new_status }} <small>{{ h.changed_at|date:"M j, H:i" }}</small></p>
 {% empty %}
   <p>No changes yet.</p>
 {% endfor %}
+{% endblock %}

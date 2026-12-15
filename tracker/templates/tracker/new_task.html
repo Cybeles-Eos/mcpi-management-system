@@ -1,10 +1,10 @@
-{% load static %}
-<link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+{% extends "tracker/base.html" %}
+{% block content %}
 <h1>{% if task %}Edit Task{% else %}New Task{% endif %}</h1>
-<form method="post">
+<form method="post" class="form-card">
   {% csrf_token %}
   {{ form.as_p }}
-  <button 
-    type="submit">{% if task %}Save{% else %}Create{% endif %}</button>
+  <button type="submit">{% if task %}Save{% else %}Create{% endif %}</button>
   <a href="{% url 'board' %}">Cancel</a>
 </form>
+{% endblock %}

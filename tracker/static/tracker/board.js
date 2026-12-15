@@ -22,3 +22,15 @@ document.querySelectorAll(".column").forEach((column) => {
             alert("Could not move the task.");
     });
 });
+document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("dragstart", () => card.classList.add("dragging"));
+    card.addEventListener("dragend", () => card.classList.remove("dragging"));
+});
+document.querySelectorAll(".column").forEach((column) => {
+    column.addEventListener("dragenter", () => column.classList.add("drag-over"));
+    column.addEventListener("dragleave", (e) => {
+        if (!column.contains(e.relatedTarget))
+            column.classList.remove("drag-over");
+    });
+    column.addEventListener("drop", () => column.classList.remove("drag-over"));
+});

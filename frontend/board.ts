@@ -21,3 +21,21 @@ document.querySelectorAll<HTMLElement>(".column").forEach((column) => {
     else alert("Could not move the task.");
   });
 });
+
+document.querySelectorAll<HTMLElement>(".card").forEach((card) => {
+  card.addEventListener("dragstart", () => 
+    card.classList.add("dragging"));
+  card.addEventListener("dragend", () => 
+    card.classList.remove("dragging"));
+});
+
+document.querySelectorAll<HTMLElement>(".column").forEach((column) => {
+  column.addEventListener("dragenter", () => 
+    column.classList.add("drag-over"));
+  column.addEventListener("dragleave", (e) => {
+    if (!column.contains(e.relatedTarget as Node)) 
+      column.classList.remove("drag-over");
+  });
+  column.addEventListener("drop", () => 
+    column.classList.remove("drag-over"));
+});

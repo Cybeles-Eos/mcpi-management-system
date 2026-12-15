@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
+from django.utils import timezone
 
 from .forms import CommentForm, TaskForm
 from .models import Project, Task, TaskHistory
@@ -27,6 +28,7 @@ def board(request):
         "projects": Project.objects.all(),
         "project_id": project_id,
         "mine": mine,
+        "today": timezone.localdate(),
     })
 
 @require_POST
