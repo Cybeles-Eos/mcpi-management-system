@@ -379,3 +379,64 @@ dialog form {
   gap: 8px; 
   margin-top: 8px; 
 }
+
+dialog.wide { 
+  width: min(720px, 94vw); 
+  max-height: 88vh; 
+}
+
+.detail { 
+  padding: 24px; 
+}
+
+.detail form { 
+  padding: 0; 
+  margin: 12px 0 0; 
+}
+
+.detail textarea { 
+  width: 100%; 
+  min-height: 70px; 
+}
+
+.detail h3 { 
+  font-size: 12px; 
+  text-transform: uppercase; 
+  letter-spacing: 0.04em; 
+  color: var(--muted); 
+  margin: 22px 0 8px; 
+}
+
+.detail-meta { 
+  display: flex; 
+  gap: 12px; 
+  flex-wrap: wrap; 
+  align-items: center; 
+  color: var(--muted); 
+  font-size: 14px; 
+  margin-bottom: 16px; 
+}
+
+.history-item { 
+  font-size: 13px; 
+  color: var(--muted); 
+  padding: 4px 0; 
+}
+
+.muted { 
+  color: var(--muted); 
+  font-size: 14px; 
+}
+
+.filters select { 
+  min-width: 190px; 
+}
+.toggle { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  cursor: pointer; 
+}
+.card { 
+  cursor: pointer; 
+}

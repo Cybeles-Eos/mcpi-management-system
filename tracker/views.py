@@ -83,3 +83,20 @@ def edit_task(request, task_id):
         form.save()
         return redirect("task_detail", task_id=task.id)
     return render(request, "tracker/new_task.html", {"form": form, "task": task})
+
+@login_required
+def task_modal(request, task_id):
+    task = get_object_or_404(Task, pk=task_id)
+    form = CommentForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        comment = form.save(commit=False)
+        comment.task = task
+        comment.user = request.user
+        comment.save()
+        form = CommentForm()
+    return render(request, "tracker/_task_modal.html", {
+        "task": task,
+        "form": form,
+        "comments": task.comment_set.select_related("user").order_by("created_at"),
+        "history": task.taskhistory_set.select_related("changed_by").order_by("-changed_at"),
+    })

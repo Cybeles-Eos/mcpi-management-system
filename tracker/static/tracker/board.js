@@ -41,3 +41,38 @@ taskModal?.addEventListener("click", (e) => {
     if (e.target === taskModal)
         taskModal.close();
 });
+const detailModal = document.querySelector("#detail-modal");
+const detailBody = document.querySelector("#detail-body");
+async function loadDetail(url, options) {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+        alert("Could not load the task.");
+        return;
+    }
+    detailBody.innerHTML = await response.text();
+    if (!detailModal.open)
+        detailModal.showModal();
+}
+document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+        e.preventDefault();
+        loadDetail(`/tasks/${card.dataset.id}/modal/`);
+    });
+});
+document
+    .querySelectorAll(".filters select, .filters input")
+    .forEach((el) => el.addEventListener("change", () => el.form.submit()));
+detailModal?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const form = e.target;
+    loadDetail(form.action, {
+        method: "POST",
+        headers: { "X-CSRFToken": token },
+        body: new FormData(form),
+    });
+});
+detailModal?.addEventListener("click", (e) => {
+    const target = e.target;
+    if (target === detailModal || target.closest("[data-close]"))
+        detailModal.close();
+});

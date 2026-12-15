@@ -6,11 +6,14 @@
   <select name="project">
     <option value="">All projects</option>
     {% for p in projects %}
-      <option value="{{ p.id }}" {% if p.id|stringformat:"s" == project_id %}selected{% endif %}>{{ p.project_name }}</option>
+      {% if p.id|stringformat:"s" == project_id %}
+        <option value="{{ p.id }}" selected>{{ p.project_name }}</option>
+      {% else %}
+        <option value="{{ p.id }}">{{ p.project_name }}</option>
+      {% endif %}
     {% endfor %}
   </select>
-  <label><input type="checkbox" name="mine" value="1" {% if mine %}checked{% endif %}> Only my tasks</label>
-  <button type="submit">Filter</button>
+  <label class="toggle"><input type="checkbox" name="mine" value="1" {% if mine %}checked{% endif %}> Only my tasks</label>
 </form>
 
 <div class="board">
@@ -24,7 +27,11 @@
           <div class="card-footer">
             <span class="priority {{ task.priority }}">{{ task.priority }}</span>
             {% if task.due_date %}
-              <span class="due {% if task.due_date < today and task.status != 'RELEASED' %}overdue{% endif %}">{{ task.due_date|date:"M j" }}</span>
+              {% if task.due_date < today and task.status != "RELEASED" %}
+                <span class="due overdue">{{ task.due_date|date:"M j" }}</span>
+              {% else %}
+                <span class="due">{{ task.due_date|date:"M j" }}</span>
+              {% endif %}
             {% endif %}
             <span class="spacer"></span>
             {% if task.assigned_to %}
@@ -50,6 +57,10 @@
       <button type="submit">Create</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="detail-modal" class="wide">
+  <div id="detail-body"></div>
 </dialog>
 {% endblock %}
 {% block scripts %}
