@@ -75,32 +75,18 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-#COMMENTED OUT FOR TEMPORARY DB
-""" DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'django_db',
-        'USER': 'django_user',
+        'NAME': 'db_management',
+        'USER': 'p_one_user',
         'PASSWORD': 'Password@01',
-        'HOST': '192.168.100.79',
+        'HOST': '192.168.100.16',
         'PORT': '5432',
+        "OPTIONS": {"options": "-c search_path=taskflow"},
     }
-} """
-
-#TEMPORARY DATABASE CONFIGURATION FOR SQLITE3
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
+} 
 
 INSTALLED_APPS += ["tracker"]
 AUTH_USER_MODEL = "tracker.User"
