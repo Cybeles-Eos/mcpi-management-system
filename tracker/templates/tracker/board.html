@@ -1,0 +1,68 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+{% block title %}Board · TaskFlow{% endblock %}
+{% block content %}
+<form method="get" class="filters">
+  <select name="project">
+    <option value="">All projects</option>
+    {% for p in projects %}
+      {% if p.id|stringformat:"s" == project_id %}
+        <option value="{{ p.id }}" selected>{{ p.project_name }}</option>
+      {% else %}
+        <option value="{{ p.id }}">{{ p.project_name }}</option>
+      {% endif %}
+    {% endfor %}
+  </select>
+  <label class="toggle"><input type="checkbox" name="mine" value="1" {% if mine %}checked{% endif %}> Only my tasks</label>
+</form>
+
+<div class="board">
+  {% for name, tasks in columns %}
+    <div class="column" data-status="{{ name }}">
+      <div class="column-title">{{ name }} <span class="count">{{ tasks|length }}</span></div>
+      {% for task in tasks %}
+        <div class="card" data-id="{{ task.id }}">
+          <a href="{% url 'task_detail' task.id %}">{{ task.title }}</a>
+          <div class="meta">{{ task.project.project_name }}</div>
+          <div class="card-footer">
+            <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+            {% if task.due_date %}
+              {% if task.due_date < today and task.status != "RELEASED" %}
+                <span class="due overdue">{{ task.due_date|date:"M j" }}</span>
+              {% else %}
+                <span class="due">{{ task.due_date|date:"M j" }}</span>
+              {% endif %}
+            {% endif %}
+            <span class="spacer"></span>
+            {% if task.assigned_to %}
+              <span class="avatar small" title="{{ task.assigned_to.username }}">{{ task.assigned_to.username|slice:":2"|upper }}</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
+
+<dialog id="task-modal">
+  <form method="post" action="{% url 'new_task' %}">
+    {% csrf_token %}
+    <div class="modal-head">
+      <h2>Create task</h2>
+      <button type="button" class="icon-btn" data-close>&times;</button>
+    </div>
+    {{ task_form.as_p }}
+    <div class="modal-actions">
+      <button type="button" class="secondary" data-close>Cancel</button>
+      <button type="submit">Create</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="detail-modal" class="wide">
+  <div id="detail-body"></div>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'tracker/board.js' %}"></script>
+{% endblock %}
