@@ -44,7 +44,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 USER appuser
 
 # Copy the source code into the container.
-COPY . .
+#COPY . .
+COPY --chown=appuser:appuser . .
 
 # Expose the port that the application listens on.
 EXPOSE 8000
