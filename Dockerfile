@@ -31,6 +31,7 @@ WORKDIR /app
 #     appuser
 
 COPY requirements.txt .
+
 # Download dependencies as a separate step to take advantage of Docker's caching.
 # Leverage a cache mount to /root/.cache/pip to speed up subsequent builds.
 # Leverage a bind mount to requirements.txt to avoid having to copy them into
@@ -44,7 +45,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 USER appuser
 
 # Copy the source code into the container.
-COPY . .
+COPY --chown=appuser:appuser . .
 
 # Expose the port that the application listens on.
 EXPOSE 8000
