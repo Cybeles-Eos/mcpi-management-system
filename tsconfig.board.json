@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "lib": ["es2020", "dom"],
+    "types": [],
+    "strict": true,
+    "rootDir": "frontend",
+    "outDir": "tracker/static/tracker"
+  },
+  "files": ["frontend/board.ts"]
+}

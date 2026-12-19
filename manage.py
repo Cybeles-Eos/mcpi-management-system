@@ -20,3 +20,13 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# python -m venv .venv
+# .\.venv\Scripts\activate
+# python -m pip install -r requirements.txt
+# npm install
+# npx tsc -p tsconfig.board.json
+# python manage.py runserver
+# .\venv\Scripts\python.exe -m pip install django-unfold
+# .\venv\Scripts\python.exe manage.py runserver
