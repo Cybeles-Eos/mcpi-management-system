@@ -20,15 +20,15 @@ WORKDIR /app
 
 # Create a non-privileged user that the app will run under.
 # See https://docs.docker.com/go/dockerfile-user-best-practices/
-# ARG UID=10001
-# RUN adduser \
-#     --disabled-password \
-#     --gecos "" \
-#     --home "/nonexistent" \
-#     --shell "/sbin/nologin" \
-#     --no-create-home \
-#     --uid "${UID}" \
-#     appuser
+ ARG UID=10001
+ RUN adduser \
+     --disabled-password \
+     --gecos "" \
+     --home "/nonexistent" \
+     --shell "/sbin/nologin" \
+     --no-create-home \
+     --uid "${UID}" \
+     appuser
 
 COPY requirements.txt .
 # Download dependencies as a separate step to take advantage of Docker's caching.
