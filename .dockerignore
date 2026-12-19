@@ -32,3 +32,6 @@ media/
 
 # Operating system files
 .DS_Store
+
+#For backups file
+backups/
