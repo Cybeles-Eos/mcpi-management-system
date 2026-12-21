@@ -144,6 +144,7 @@ ALLOWED_HOSTS = [
     '192.168.100.16',
     'localhost',
     '127.0.0.1',
+    # 'testserver',
 ]
 
 # Static files (CSS, JavaScript, Images)
