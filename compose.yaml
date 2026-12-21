@@ -61,7 +61,6 @@ services:
         condition: service_healthy
     volumes:
       - media_data:/app/media
-
   db:
     image: postgres:16
     container_name: mcpi_postgres
