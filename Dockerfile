@@ -23,15 +23,15 @@ RUN adduser \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Switch to the non-privileged user to run the application.
-USER appuser
-
 # Copy the source code into the container.
 #COPY . .
 COPY --chown=appuser:appuser . .
 
 # Give appuser permission to staticfiles
 RUN chown -R appuser:appuser /app/staticfiles
+
+# Switch to the non-privileged user to run the application.
+USER appuser
 
 EXPOSE 8000
 
