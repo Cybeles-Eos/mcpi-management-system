@@ -42,15 +42,14 @@ COPY requirements.txt .
 #     python -m pip install -r requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Switch to the non-privileged user to run the application.
+USER appuser
 # Copy the source code into the container.
 #COPY . .
 COPY --chown=appuser:appuser . .
 
 # Give appuser permission to staticfiles
 RUN chown -R appuser:appuser /app/staticfiles
-
-# Switch to the non-privileged user to run the application.
-USER appuser
 
 # Expose the port that the application listens on.
 EXPOSE 8000
