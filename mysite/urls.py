@@ -17,13 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from tracker.views import board, move_task, new_task, task_detail, edit_task, task_modal
-
 # urlpatterns = [
 #     path('admin/', admin.site.urls),
 # ]
 
 urlpatterns = [
-    path("polls/", include("polls.urls")),
+    path("", include("front.urls")),
+
     path("admin/", admin.site.urls),
     path("board/", board, name="board"),
     path("tasks/<int:task_id>/", task_detail, name="task_detail"),

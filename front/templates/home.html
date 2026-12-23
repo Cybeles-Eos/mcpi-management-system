@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% load i18n unfold %}
+
+    {% trans "Card component title" as custom_title %}
+
+    {% capture as custom_action %}
+        {% component "unfold/components/button.html" %}
+            Do something
+        {% endcomponent %}
+    {% endcapture %}
+
+    {% component "unfold/components/card.html" with title=custom_title action=custom_action %}
+        Children elements here
+    {% endcomponent %}
+</body>
+</html>

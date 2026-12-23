@@ -31,13 +31,15 @@ DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 # Application definition
 
 INSTALLED_APPS = [
-    "polls.apps.PollsConfig",
+    "unfold",
     "django.contrib.admin",
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'front',
+    "tracker",
 ]
 
 MIDDLEWARE = [
@@ -101,12 +103,9 @@ DATABASES = {
     }
 }
 
-INSTALLED_APPS += ["tracker"]
-INSTALLED_APPS.insert(0, "unfold")
-
 UNFOLD = {
     "SITE_TITLE": "TaskFlow Admin",
-    "SITE_HEADER": "TaskFlow",
+    "SITE_HEADER": "Monocreate",
 }
 
 AUTH_USER_MODEL = "tracker.User"
